@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Detection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 190px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            border-radius: 6px;
+        }
+
+        .explanation {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .explanation li {
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Email Detection System</h1>
+    <p>Machine Learning and Explainable AI for Email Analysis</p>
+</header>
+
+<div class="container">
+
+    <h2>Analyse an Email</h2>
+
+    <p>Paste an email below to analyse its content using a machine learning model.</p>
+
+    <form method="POST">
+
+        <label for="email">Email Subject and Message</label>
+
+        <textarea
+            id="email"
+            name="email"
+            placeholder="Paste your email content here..."
+            required></textarea>
+
+        <label for="model">Select Machine Learning Model</label>
+
+        <select id="model" name="model">
+            <option value="Logistic Regression"
+                {% if selected_model == "Logistic Regression" %}selected{% endif %}>
+                Logistic Regression
+            </option>
+
+            <option value="Random Forest"
+                {% if selected_model == "Random Forest" %}selected{% endif %}>
+                Random Forest
+            </option>
+
+            <option value="SVM"
+                {% if selected_model == "SVM" %}selected{% endif %}>
+                Support Vector Machine
+            </option>
+        </select>
+
+        <button type="submit">Analyse Email</button>
+
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h3>Analysis Result</h3>
+            <p>{{ result }}</p>
+        </div>
+    {% endif %}
+
+    {% if explanation %}
+        <div class="explanation">
+            <h3>Why did the model make this prediction?</h3>
+
+            <p>Words influencing the selected model's prediction:</p>
+
+            <ul>
+                {% for word, influence in explanation %}
+                    <li>
+                        <strong>{{ word }}</strong>:
+                        {{ "%.4f"|format(influence) }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="warning">
+        <strong>Research prototype:</strong>
+        Results are based on the dataset used to train the models.
+        They are estimates, not guarantees that an email is safe or malicious.
+        Do not rely on this prototype alone for security decisions.
+    </div>
+
+</div>
+
+<footer>
+    Final Year Computing Project | Explainable AI for Email Detection
+</footer>
+
+</body>
+</html>
